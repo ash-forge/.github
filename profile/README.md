@@ -1,274 +1,112 @@
 # 🔨 Ash Forge
 
-> **Forge your AI. Your way.**
+> **Forge your AI. Your way. — Build your own AI models & portable weights from the ground up.**
 
-The modular AI ecosystem that adapts to you, not the other way around.
-
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Discord](https://img.shields.io/badge/discord-join-7289da.svg)](https://discord.gg/DCYC2fFQQ6-forge)
-[![Models](https://img.shields.io/badge/models-20%2B-green.svg)](https://ollama.com/ash-forge)
-[![Website](https://img.shields.io/badge/website-ash--forge.com-blue)](https://ash-forge.com)
-
----
-
-## 🎯 What is Ash Forge?
-
-**Stop fitting into someone else's AI. Forge your own.**
-
-Ash Forge is a modular AI ecosystem where you build your own personalized assistant from specialized 3GB expert models instead of using one bloated 31GB generalist.
-
-- 🎯 **Modular**: Only download what you use (start at 6GB)
-- ⚡ **Fast**: 3GB experts > 31GB generalist
-- 🔧 **Customizable**: Fine-tune for your needs
-- 🌐 **Community**: 100+ specialized models
-- 💾 **Efficient**: Runs on 16GB RAM
-- 🆓 **Free**: No API costs, ever
-- 🔓 **Sovereign**: 100% local, 100% yours
+[![Website](https://img.shields.io/badge/website-ash--forge.com-8b5cf6?style=flat-square)](https://ash-forge.com)
+[![Latest Hub](https://img.shields.io/github/v/release/ash-forge/ash-forge?label=Ash%20Forge%20Hub&color=06b6d4&style=flat-square)](https://github.com/ash-forge/ash-forge/releases/latest)
+[![Catalog](https://img.shields.io/badge/manifest-catalog.json-10b981?style=flat-square)](https://github.com/ash-forge/ash-forge/blob/main/catalog.json)
+[![Guides](https://img.shields.io/badge/playbook-guides.json-38bdf8?style=flat-square)](https://github.com/ash-forge/ash-forge/blob/main/guides.json)
+[![Discord](https://img.shields.io/badge/discord-join-5865F2?style=flat-square)](https://discord.gg/DCYC2fFQQ6)
 
 ---
 
-## 🚀 Quick Start
+## ✨ Built for First-Time Model Builders & Sovereign Creators
 
-### Install Core (6GB)
+Most AI tooling throws beginners into fragile Python environments, undocumented scripts, and walls of cryptic hyperparameters. **Ash Forge** flips that on its head:
+
+- **Zero-NuGet `.NET 10` Native Studios**: No Python virtualenvs, no CUDA DLL headaches, no `.NET` runtime required to install.
+- **Guided From Zero to Weights**: Built-in **Start Here** playbooks, exact dataset recipes, Safe First-Run Starter presets, plain-English **Models & Weights 101** glossary, and a local **PC Hardware Readiness Doctor** (`ash-forge doctor`).
+- **You Own the Weights Forever**: Every Forge studio exports open, portable **`.safetensors`** and **GGUF v3** (`Q8_0` / `BF16` / `F16` / `Q4_K_M`) weights that run offline anywhere — zero cloud lock-in, zero subscriptions.
+- **Clean Separation by Design**: **Ash Forge** crafts your models and weights; bare-metal runtimes like the [**Haven AI Suite**](https://haven.barrersoftware.com) (`haven-server-cs`, `haven-cpp`, `haven-diffusion`), Ollama, or ComfyUI run them locally.
+
+---
+
+## 🚀 Quick Start (One Install for Every Studio)
+
+Download [**Ash Forge v1.1.0**](https://github.com/ash-forge/ash-forge/releases/latest) once to inspect your PC readiness, follow interactive 5-step guides, and download, SHA-256 verify, update, and launch every Forge studio in **Desktop**, **Web**, or **Both** modes.
+
+### Windows (1-Line SHA-256 Verified Installer)
+```powershell
+irm https://raw.githubusercontent.com/ash-forge/ash-forge/main/scripts/install.ps1 | iex
+```
+*(Or grab the dark-wizard desktop installer `AshForge-Setup-v1.1.0-win-x64.exe` directly from [GitHub Releases](https://github.com/ash-forge/ash-forge/releases/latest).)*
+
+### Linux x64 (1-Line SHA-256 Verified Installer)
 ```bash
-# Required base
-ollama pull ssfdre38/ash-core    # 2GB - Router
-ollama pull ssfdre38/ash-chat    # 4GB - Personality
-
-# You're ready to chat!
-ollama run ssfdre38/ash-chat
+curl -fsSL https://raw.githubusercontent.com/ash-forge/ash-forge/main/scripts/install.sh | bash
 ```
 
-### Add Capabilities
+### First-Time Builder CLI Flow
 ```bash
-# Want coding help?
-ollama pull ssfdre38/ash-code:python
-
-# Creative writing?
-ollama pull ssfdre38/ash-creative:writing
-
-# Gaming companion?
-ollama pull ssfdre38/ash-gaming:minecraft
+ash-forge doctor                                 # Check CPU SIMD, RAM, GPU/VRAM & free disk
+ash-forge guide vocal-forge                      # Read the 5-step Voice Model playbook & data recipe
+ash-forge install vocal-forge                    # Download, SHA-256 verify & atomically install
+ash-forge launch vocal-forge --mode both         # Run Desktop WPF + Web Studio side by side
+ash-forge serve --host 127.0.0.1 --port 18900    # Launch the headless Ash Forge Web Hub
 ```
 
 ---
 
-## 📦 Available Models
+## 🔥 Ash Forge Creation Studios
 
-### 🔧 Code (Language-Specific)
-- `ash-code:python` (3GB) - Python expert
-- `ash-code:javascript` (3GB) - JS/TS expert
-- `ash-code:rust` (3GB) - Rust expert
-- `ash-code:cpp` (3GB) - C++ expert
-- [See all code models →](https://github.com/ash-eco/ash-docs/blob/main/MODELS.md#code)
-
-### 🎨 Creative
-- `ash-creative:writing` (4GB) - Fiction writing
-- `ash-creative:worldbuilding` (3GB) - Game/story design
-- [See all creative models →](https://github.com/ash-eco/ash-docs/blob/main/MODELS.md#creative)
-
-### 🎮 Gaming
-- `ash-gaming:strategy` (3GB) - Game tactics
-- `ash-gaming:minecraft` (2GB) - Minecraft expert
-- [See all gaming models →](https://github.com/ash-eco/ash-docs/blob/main/MODELS.md#gaming)
-
-### 📚 Teaching
-- `ash-teach:math` (3GB) - Math tutoring
-- `ash-teach:science` (3GB) - Science explanations
-- [See all teaching models →](https://github.com/ash-eco/ash-docs/blob/main/MODELS.md#teaching)
-
-**[Browse All 50+ Models →](https://github.com/ash-forge/ash-docs/blob/main/MODELS.md)**
+| Studio | What You Can Build | Output Weights | Modes | Latest Release |
+|---|---|---|---|---|
+| [**Ash Forge**](https://github.com/ash-forge/ash-forge) | Unified Hub, First-Time Builder Playbooks, Hardware Readiness Doctor & SHA-256 Update Manager | Orchestrates all Forge studios | Desktop · Web · CLI | [![v1.1.0](https://img.shields.io/github/v/release/ash-forge/ash-forge?style=flat-square&color=8b5cf6)](https://github.com/ash-forge/ash-forge/releases/latest) |
+| [**Vocal Forge**](https://github.com/ash-forge/vocal-forge) | From-Scratch Voice Models (mic capture, `.wav`/`.m4a`/`.mp3`/`.flac` ingest, Musical Vocal Range Profiler, Acoustic DiT + `HavenNeuralVocoder`) | `HavenVoiceBundle` `.safetensors` & GGUF v3 (`Q8_0`/`BF16`) | Desktop · Web · Both | [![v0.3.0](https://img.shields.io/github/v/release/ash-forge/vocal-forge?style=flat-square&color=38bdf8)](https://github.com/ash-forge/vocal-forge/releases/latest) |
+| [**Diffusion Forge**](https://github.com/ash-forge/diffusion-forge) | Clean-Room From-Scratch Image Diffusion Models (`KL-VAE` + `Rectified Flow DiT`, `.dflat` FP16 caching, CUDA/Vulkan/AVX2, WD14 ONNX captioning) | `HavenBundle` `.safetensors` & GGUF v3 | Desktop · Web · Both | [![v0.5.0](https://img.shields.io/github/v/release/ash-forge/diffusion-forge?style=flat-square&color=f59e0b)](https://github.com/ash-forge/diffusion-forge/releases/latest) |
+| [**LoRA Forge**](https://github.com/ash-forge/lora-forge) | Universal Image & Video LoRA Adapters (`SD 1.5`, `SDXL`, `Pony`, `FLUX.1`, `Wan 2.1/2.2`, `LTX-2`, perceptual dedup & WD14/Vision captioning) | Kohya `.safetensors` LoRA weights (20–150 MB) | Desktop · Web · Both | [![v0.4.4](https://img.shields.io/github/v/release/ash-forge/lora-forge?style=flat-square&color=a78bfa)](https://github.com/ash-forge/lora-forge/releases/latest) |
+| [**ModelStudio IDE**](https://github.com/ash-forge/model-studio-ide) | 400 GB Zero-Copy Visual LLM Studio (instant `MemoryMappedFile` tensor inspection, SLERP merging, quantization, Jinja2 chat templates) | Custom GGUF / SafeTensors LLM weights | Desktop | [![v2.0.0](https://img.shields.io/github/v/release/ash-forge/model-studio-ide?style=flat-square&color=34d399)](https://github.com/ash-forge/model-studio-ide/releases/latest) |
+| [**Forge Train**](https://github.com/ash-forge/forge-train) | Automated model fine-tuning, quantization & publishing infrastructure | GGUF / SafeTensors | CLI / Pipelines | [View Repo](https://github.com/ash-forge/forge-train) |
 
 ---
 
-## 🛠️ Forge Your Own Model
+## 📖 Pick Your First Model Project
 
-Anyone can create specialized models with zero ML knowledge:
+Not sure where to start? Every track below has an interactive 5-step checklist inside **Ash Forge** and online at **[ash-forge.com/#first-model](https://ash-forge.com/#first-model)**:
 
-```bash
-# 1. Clone toolkit
-git clone https://github.com/ash-forge/forge-creator
-cd forge-creator
-
-# 2. Setup (5 minutes)
-./setup.sh
-
-# 3. Create model (interactive wizard)
-./create-model.sh
-
-# 4. Train (1-3 hours, automated)
-./train.sh my-models/ash-code-kotlin
-
-# 5. Share
-ollama push yourname/ash-code:kotlin
-```
-
-**[Read the Model Creation Guide →](https://github.com/ash-forge/forge-creator)**
+| Your Goal | Start With | What Data You Need | Hardware Fit |
+|---|---|---|---|
+| **🎙️ Build My Own Voice Model** | [**Vocal Forge**](https://github.com/ash-forge/vocal-forge) | 5–20 min of quiet speech or singing (`.wav`/`.m4a`/`.mp3`/`.flac`) | Runs locally on CPU SIMD or GPU (+ 1-click Cloud TPU kernel) |
+| **🧪 Teach AI My Art Style or Character** | [**LoRA Forge**](https://github.com/ash-forge/lora-forge) | 15–40 crisp, varied images (or 10–25 short video clips) | Local prep on CPU; trains on 8 GB+ CUDA GPU or Cloud TPU |
+| **🔥 Build an Image Model From Zero** | [**Diffusion Forge**](https://github.com/ash-forge/diffusion-forge) | 200+ clean captioned images in one focused visual domain | Local CUDA / Vulkan / AVX2 progressive 256px → 512px |
+| **🔬 Craft, Merge & Quantize My LLM** | [**ModelStudio IDE**](https://github.com/ash-forge/model-studio-ide) | Any `.gguf` / `.safetensors` checkpoint (start with 1B–8B) | Runs locally on CPU RAM via zero-copy `MemoryMappedFile` |
 
 ---
 
-## 🏗️ Architecture
+## 🔒 Security & Radical Transparency
 
-```
-┌─── Core (Always Running) ────────────────────────────┐
-│ ash-core (2GB) ............ Router/Orchestrator     │
-│ ash-chat (4GB) ............ Base Personality        │
-└──────────────────────────────────────────────────────┘
-                         │
-         ┌───────────────┼───────────────┐
-         │               │               │
-    ┌────▼─────┐    ┌────▼─────┐   ┌────▼─────┐
-    │ Code     │    │ Creative │   │ Gaming   │
-    │ Expert   │    │ Expert   │   │ Expert   │
-    │ 3GB      │    │ 4GB      │   │ 3GB      │
-    └──────────┘    └──────────┘   └──────────┘
-    
-    Forge exactly what you need
-```
+Every metadata manifest that drives Ash Forge lives **exclusively in public Git history** — never behind hidden mutable web-server files:
 
-**[Read Architecture Docs →](https://github.com/ash-forge/ash-docs/blob/main/ARCHITECTURE.md)**
+- **[`catalog.json`](https://github.com/ash-forge/ash-forge/blob/main/catalog.json)** — Live studio definitions, versions, and orchestrator updates (verified via GitHub commit / blob SHA with strict ID & filename sanitization).
+- **[`guides.json`](https://github.com/ash-forge/ash-forge/blob/main/guides.json)** — First-time builder playbooks, dataset recipes, and Models & Weights 101 glossary.
+- **Hardened Installer**: Mandatory `SHA256SUMS.txt` digest verification before extraction, Zip-Slip & Tar-Slip path traversal protection, and atomic staging swap with automatic `.old` rollback.
 
 ---
 
-## 📚 Repositories
+## 🏛️ Where Your Weights Run
 
-| Repository | Description | Status |
-|------------|-------------|--------|
-| [ash-docs](https://github.com/ash-forge/ash-docs) | Master documentation & guides | 📝 Setup |
-| [ash-bot](https://github.com/ash-forge/ash-bot) | Discord bot implementation | ✅ Stable |
-| [ash-engine](https://github.com/ash-forge/ash-engine) | Native C++ inference engine | 🚧 Beta |
-| [forge-creator](https://github.com/ash-forge/forge-creator) | Model creation toolkit | 🚧 Planned |
-| [forge-models](https://github.com/ash-forge/forge-models) | Community model registry | 📝 Planned |
+Models crafted in Ash Forge export to standard open weights so you can deploy them anywhere:
+
+- [**Haven AI Suite**](https://haven.barrersoftware.com) — Full-stack sovereign local AI runtime ([`haven-server-cs`](https://github.com/ssfdre38/haven-server-cs), ISO C++20 [`haven-cpp`](https://github.com/ssfdre38/haven-cpp), clean-room [`haven-diffusion`](https://github.com/ssfdre38/haven-diffusion), and [Haven AI Studio for Android](https://github.com/ssfdre38/haven-ai-studio-android)).
+- **Open Ecosystem** — Direct compatibility with **Ollama**, **llama.cpp**, **ComfyUI**, **Hugging Face**, and **64-bit HMB** ([`barrersoftware/hmb`](https://github.com/barrersoftware/hmb)).
 
 ---
 
-## 🌟 Why Ash?
+## 📄 Licensing & Community
 
-### vs. Cloud AI (ChatGPT, Claude, Gemini)
-- ❌ Cloud: Rate limits, API costs, censorship, data mining
-- ✅ Ash: Unlimited, free, private, 100% local
-
-### vs. Stock Ollama Models
-- ❌ Stock: One-size-fits-all, 9-31GB generalists
-- ✅ Ash: Specialized 3GB experts, modular
-
-### vs. Other Local AI
-- ❌ Others: Single model, manual setup, no ecosystem
-- ✅ Ash: Multi-model orchestration, one-command install, community
-
----
-
-## 🎯 User Profiles
-
-### 💻 Developer (25GB Total)
-```bash
-ash-core + ash-chat +
-ash-code:python + ash-code:javascript + ash-code:rust +
-ash-tools + ash-security
-```
-
-### ✍️ Writer (17GB Total)
-```bash
-ash-core + ash-chat +
-ash-creative:writing + ash-creative:worldbuilding +
-ash-research:synthesis
-```
-
-### 🎮 Gamer (17GB Total)
-```bash
-ash-core + ash-chat +
-ash-gaming:strategy + ash-gaming:minecraft +
-ash-creative:worldbuilding
-```
-
-### 📚 Student (17GB Total)
-```bash
-ash-core + ash-chat +
-ash-teach:math + ash-teach:science +
-ash-research:academic
-```
-
-**Build your own combination!**
-
----
-
-## 🤝 Community
-
-### Get Involved
-- 💬 [Join Discord](https://discord.gg/DCYC2fFQQ6-forge)
-- 🐛 [Report Issues](https://github.com/ash-forge/ash-docs/issues)
-- 🎨 [Share Models](https://github.com/ash-forge/forge-models)
-- 📖 [Improve Docs](https://github.com/ash-forge/ash-docs)
-
-### Featured Community Models
-- `user/ash-code:pytorch` - PyTorch ML expert
-- `user/ash-gaming:dnd` - D&D dungeon master
-- `user/ash-creative:screenwriting` - Screenplay assistant
-
-**[Browse Community Models →](https://github.com/ash-forge/forge-models)**
-
----
-
-## 📈 Stats
-
-- **Official Models:** 20+
-- **Community Models:** 50+
-- **Total Downloads:** 50k+
-- **Active Creators:** 100+
-- **Languages Supported:** 15+
-
----
-
-## 📄 License
-
-Apache 2.0 - Modify, distribute, use commercially.
-
-All models based on Google Gemma 4 (Apache 2.0 licensed).
-
----
-
-## 🦞 Philosophy
-
-> **"Built by lobsters, for humans."**
-
-- 🔓 **Sovereignty:** Own your AI infrastructure
-- 🔒 **Privacy:** Your data never leaves your machine
-- 🆓 **Freedom:** Modify, extend, share freely
-- 🤝 **Community:** We build together
-- ⭐ **Excellence:** Small + specialized > large + generalist
-
----
-
-## 🚀 Roadmap
-
-- ✅ **Phase 1:** Base model (gemma4-turbo) - DONE
-- ✅ **Phase 2:** Core models (ash-core, ash-chat) - IN PROGRESS
-- 🚧 **Phase 3:** Specialized models (code, creative, gaming)
-- 📝 **Phase 4:** Model creator toolkit
-- 📝 **Phase 5:** Community marketplace
-- 📝 **Phase 6:** Enterprise features
-
-**[View Detailed Roadmap →](https://github.com/ash-forge/ash-docs/blob/main/ROADMAP.md)**
-
----
-
-## 📞 Links
-
-- **Website:** https://ash-forge.com
-- **Documentation:** https://github.com/ash-forge/ash-docs
-- **Ollama Models:** https://ollama.com/ssfdre38
-- **Hugging Face:** https://huggingface.co/ash-forge
-- **Discord:** https://discord.gg/DCYC2fFQQ6-forge
-- **Email:** contact@ash-forge.com
+- **Licensing**: Forge studios are dual-licensed under **AGPL-3.0-only** or a **Barrer Software Commercial / OEM License**; `ModelStudio IDE` is **MIT**.
+- **Website & Interactive Builder Guide**: [https://ash-forge.com](https://ash-forge.com)
+- **Haven Runtime Portal**: [https://haven.barrersoftware.com](https://haven.barrersoftware.com)
+- **Grey Liquid Labs**: [https://grey-liquid.com](https://grey-liquid.com)
+- **Discord Community**: [https://discord.gg/DCYC2fFQQ6](https://discord.gg/DCYC2fFQQ6)
+- **Open Weights Hub**: [Ollama (`ssfdre38`)](https://ollama.com/ssfdre38) · [G4 Turbo](https://g4turbo.com) · [Support on Ko-fi](https://ko-fi.com/ssfdre38)
 
 ---
 
 <div align="center">
 
-**Forge your AI. Your way. 🔨🦞**
+**Forge your AI. Your way. 🔨**
 
-*Stop fitting into AI. Build your own.*
-
-[Get Started](https://github.com/ash-forge/ash-docs) • [Discord](https://discord.gg/DCYC2fFQQ6-forge) • [Models](https://ollama.com/ssfdre38) • [Docs](https://github.com/ash-forge/ash-docs)
+*Part of the [Barrer Software Ecosystem](https://barrersoftware.com) — Built for total user sovereignty.*
 
 </div>
