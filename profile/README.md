@@ -57,7 +57,7 @@ ash-forge serve --host 127.0.0.1 --port 18900    # Launch the headless Ash Forge
 | [**Vocal Forge**](https://github.com/ash-forge/vocal-forge) | From-Scratch Voice Models (mic capture, `.wav`/`.m4a`/`.mp3`/`.flac` ingest, Musical Vocal Range Profiler, Acoustic DiT + `HavenNeuralVocoder`) | `HavenVoiceBundle` `.safetensors` & GGUF v3 (`Q8_0`/`BF16`) | Desktop · Web · Both | [![v0.3.0](https://img.shields.io/github/v/release/ash-forge/vocal-forge?style=flat-square&color=38bdf8)](https://github.com/ash-forge/vocal-forge/releases/latest) |
 | [**Diffusion Forge**](https://github.com/ash-forge/diffusion-forge) | Clean-Room From-Scratch Image Diffusion Models (`KL-VAE` + `Rectified Flow DiT`, `.dflat` FP16 caching, CUDA/Vulkan/AVX2, WD14 ONNX captioning) | `HavenBundle` `.safetensors` & GGUF v3 | Desktop · Web · Both | [![v0.5.0](https://img.shields.io/github/v/release/ash-forge/diffusion-forge?style=flat-square&color=f59e0b)](https://github.com/ash-forge/diffusion-forge/releases/latest) |
 | [**LoRA Forge**](https://github.com/ash-forge/lora-forge) | Universal Image & Video LoRA Adapters (`SD 1.5`, `SDXL`, `Pony`, `FLUX.1`, `Wan 2.1/2.2`, `LTX-2`, perceptual dedup & WD14/Vision captioning) | Kohya `.safetensors` LoRA weights (20–150 MB) | Desktop · Web · Both | [![v0.4.4](https://img.shields.io/github/v/release/ash-forge/lora-forge?style=flat-square&color=a78bfa)](https://github.com/ash-forge/lora-forge/releases/latest) |
-| [**ModelStudio IDE**](https://github.com/ash-forge/model-studio-ide) | 400 GB Zero-Copy Visual LLM Studio (instant `MemoryMappedFile` tensor inspection, SLERP merging, quantization, Jinja2 chat templates) | Custom GGUF / SafeTensors LLM weights | Desktop | [![v2.0.0](https://img.shields.io/github/v/release/ash-forge/model-studio-ide?style=flat-square&color=34d399)](https://github.com/ash-forge/model-studio-ide/releases/latest) |
+| [**Mind Forge**](https://github.com/ash-forge/mind-forge) | LLM & Universal Weights Foundry *(formerly ModelStudio IDE)* — 400 GB zero-copy `MemoryMappedFile` tensor inspector, SLERP merging, quantization & Jinja2 chat templates | Custom GGUF / SafeTensors LLM weights | Desktop | [![v2.0.0](https://img.shields.io/github/v/release/ash-forge/mind-forge?style=flat-square&color=34d399)](https://github.com/ash-forge/mind-forge/releases/latest) |
 | **🎵 Musical Forge** *(Roadmap)* | From-Scratch Music, Stems & Instrumental Model Studio (48 kHz stereo/stems ingest, BPM/key profiling, Music Flow DiT & seamless loop audition) | `HavenMusicBundle` `.safetensors` & GGUF v3 (`Q8_0`/`BF16`) | Desktop · Web · Both | [![Roadmap](https://img.shields.io/badge/status-Roadmap-f59e0b?style=flat-square)](https://github.com/ash-forge/ash-forge/blob/main/ROADMAP.md) |
 | **🎬 Video Forge** *(Roadmap)* | From-Scratch Video, Motion & Temporal DiT Studio (auto clip cutting, motion scoring, 3D Causal VAE `.vflat` FP16 cache & progressive Temporal Flow DiT) | `HavenVideoBundle` `.safetensors` & GGUF v3 | Desktop · Web · Both | [![Roadmap](https://img.shields.io/badge/status-Roadmap-f59e0b?style=flat-square)](https://github.com/ash-forge/ash-forge/blob/main/ROADMAP.md) |
 | [**Forge Train**](https://github.com/ash-forge/forge-train) | Automated model fine-tuning, quantization & publishing infrastructure | GGUF / SafeTensors | CLI / Pipelines | [View Repo](https://github.com/ash-forge/forge-train) |
@@ -73,7 +73,7 @@ Not sure where to start? Every track below has an interactive 5-step checklist i
 | **🎙️ Build My Own Voice Model** | [**Vocal Forge**](https://github.com/ash-forge/vocal-forge) | 5–20 min of quiet speech or singing (`.wav`/`.m4a`/`.mp3`/`.flac`) | Runs locally on CPU SIMD or GPU (+ 1-click Cloud TPU kernel) |
 | **🧪 Teach AI My Art Style or Character** | [**LoRA Forge**](https://github.com/ash-forge/lora-forge) | 15–40 crisp, varied images (or 10–25 short video clips) | Local prep on CPU; trains on 8 GB+ CUDA GPU or Cloud TPU |
 | **🔥 Build an Image Model From Zero** | [**Diffusion Forge**](https://github.com/ash-forge/diffusion-forge) | 200+ clean captioned images in one focused visual domain | Local CUDA / Vulkan / AVX2 progressive 256px → 512px |
-| **🔬 Craft, Merge & Quantize My LLM** | [**ModelStudio IDE**](https://github.com/ash-forge/model-studio-ide) | Any `.gguf` / `.safetensors` checkpoint (start with 1B–8B) | Runs locally on CPU RAM via zero-copy `MemoryMappedFile` |
+| **🧠 Craft, Merge & Quantize My LLM** | [**Mind Forge**](https://github.com/ash-forge/mind-forge) | Any `.gguf` / `.safetensors` checkpoint (start with 1B–8B) | Runs locally on CPU RAM via zero-copy `MemoryMappedFile` |
 
 ---
 
@@ -99,7 +99,7 @@ Models crafted in Ash Forge export to standard open weights so you can deploy th
 
 ## 📄 Licensing & Community
 
-- **Licensing**: Forge studios are dual-licensed under **AGPL-3.0-only** or a **Barrer Software Commercial / OEM License**; `ModelStudio IDE` is **MIT**.
+- **Licensing**: Forge studios are dual-licensed under **AGPL-3.0-only** or a **Barrer Software Commercial / OEM License**; `Mind Forge` is **MIT**.
 - **Website & Interactive Builder Guide**: [https://ash-forge.com](https://ash-forge.com)
 - **Haven Runtime Portal**: [https://haven.barrersoftware.com](https://haven.barrersoftware.com)
 - **Grey Liquid Labs**: [https://grey-liquid.com](https://grey-liquid.com)
