@@ -23,13 +23,13 @@ Most AI tooling throws beginners into fragile Python environments, undocumented 
 
 ## 🚀 Quick Start (One Install for Every Studio)
 
-Download [**Ash Forge v1.1.0**](https://github.com/ash-forge/ash-forge/releases/latest) once to inspect your PC readiness, follow interactive 5-step guides, and download, SHA-256 verify, update, and launch every Forge studio in **Desktop**, **Web**, or **Both** modes.
+Download [**Ash Forge v1.2.0**](https://github.com/ash-forge/ash-forge/releases/latest) once to inspect your PC readiness, follow interactive 5-step guides, install/update every Forge studio in **Desktop**, **Web**, or **Both** modes, and 1-click deploy your forged `.gguf` / `.safetensors` weights straight into **Haven AI Suite**.
 
 ### Windows (1-Line SHA-256 Verified Installer)
 ```powershell
 irm https://raw.githubusercontent.com/ash-forge/ash-forge/main/scripts/install.ps1 | iex
 ```
-*(Or grab the dark-wizard desktop installer `AshForge-Setup-v1.1.0-win-x64.exe` directly from [GitHub Releases](https://github.com/ash-forge/ash-forge/releases/latest).)*
+*(Or grab the dark-wizard desktop installer `AshForge-Setup-v1.2.0-win-x64.exe` directly from [GitHub Releases](https://github.com/ash-forge/ash-forge/releases/latest).)*
 
 ### Linux x64 (1-Line SHA-256 Verified Installer)
 ```bash
@@ -42,6 +42,8 @@ ash-forge doctor                                 # Check CPU SIMD, RAM, GPU/VRAM
 ash-forge guide vocal-forge                      # Read the 5-step Voice Model playbook & data recipe
 ash-forge install vocal-forge                    # Download, SHA-256 verify & atomically install
 ash-forge launch vocal-forge --mode both         # Run Desktop WPF + Web Studio side by side
+ash-forge weights                                # Zero-copy inspect forged .gguf / .safetensors weights
+ash-forge deploy my_voice_q8_0.gguf              # SHA-256 verified 1-click deploy into HavenSuite\models
 ash-forge serve --host 127.0.0.1 --port 18900    # Launch the headless Ash Forge Web Hub
 ```
 
